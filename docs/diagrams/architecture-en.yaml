@@ -1,0 +1,95 @@
+title: troubleshooting-skills Front-Line Triage & Sanitized Submission Flow
+lang: en
+theme: clean
+legend: true
+phase_style: band
+
+phases:
+  - id: phase_triage
+    title: "Phase 1: Public Repo Discovery & Dual-Path Triage"
+    subtitle: Exclude private repos automatically and finish the user task before reporting
+    color: slate
+    nodes:
+      - type: start
+        id: start
+      - type: step
+        id: discover_repos
+        label: Run skill-ts repos for public skills
+        sub: Match origin remote and public visibility
+        color: slate
+      - type: choice
+        id: choose_path
+        label: Can the skill be safely fixed and verified now?
+        merge: false
+        branches:
+          - guard: "[Path A: Fix in Isolation]"
+            nodes:
+              - type: step
+                id: open_wt
+                label: Open isolated temp git worktree
+                sub: "skill-ts worktree open (never touch main or bin)"
+                color: teal
+              - type: step
+                id: fix_and_finish
+                label: Patch temp build and finish main task
+                sub: Capture real-world outcome and commit fix
+                color: teal
+          - guard: "[Path B: Workaround]"
+            nodes:
+              - type: step
+                id: run_workaround
+                label: Complete main task via safe workaround
+                sub: Verify reproducible workaround steps on live task
+                color: blue
+
+  - id: phase_gate
+    title: "Phase 2: UTF-8 Enforcement & Hard PII Gate"
+    subtitle: skill-ts runs skill-lint --pii on title + body before any push or gh call
+    color: teal
+    nodes:
+      - type: step
+        id: write_draft
+        label: Validate UTF-8 draft & temp files
+        sub: Strip BOM, check UTF-8, normalize LF
+        color: slate
+      - type: decision
+        id: pii_gate
+        label: Did skill-lint --pii pass with zero errors?
+        pass_guard: "[Pass: 0 Errors]"
+        branch_guard: "[Blocked: PII Found]"
+        goto: write_draft
+        rail: right
+        rail_label: Abort with exit 1, sanitize draft and retry
+        color: amber
+
+  - id: phase_submit
+    title: "Phase 3: Safe Submission & Worktree Cleanup"
+    subtitle: Emit 1-line summary and hand off cleanly to nightly dreaming
+    color: blue
+    nodes:
+      - type: choice
+        id: submit_kind
+        label: Which GitHub artifact should be created?
+        merge: true
+        branches:
+          - guard: "[Path A: Draft PR]"
+            nodes:
+              - type: step
+                id: push_and_pr
+                label: Verify worktree, push, open Draft PR
+                sub: "Label agent-patch with Real Case & Reflections"
+                color: teal
+              - type: step
+                id: close_wt
+                label: Remove temp worktree and local branch
+                sub: "skill-ts worktree close --delete-branch"
+                color: slate
+          - guard: "[Path B: Issue]"
+            nodes:
+              - type: step
+                id: create_issue
+                label: Create Issue with verified workaround
+                sub: "Label agent-feedback with reproducible commands"
+                color: blue
+      - type: end
+        id: end

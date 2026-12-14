@@ -1,0 +1,95 @@
+title: troubleshooting-skills 白天前線排錯與安全回流流程
+lang: zh
+theme: clean
+legend: true
+phase_style: band
+
+phases:
+  - id: phase_triage
+    title: 階段一：辨識公開自研 Skill 與路徑分流
+    subtitle: 自動排除私有倉庫與外部工具，絕不空手發廢單
+    color: slate
+    nodes:
+      - type: start
+        id: start
+      - type: step
+        id: discover_repos
+        label: 執行 skill-ts repos 確認公開自研倉庫
+        sub: 依設定或工作區比對 origin 與 GitHub 可見性
+        color: slate
+      - type: choice
+        id: choose_path
+        label: 現場能否在短時間內安全修好並實測？
+        merge: false
+        branches:
+          - guard: "[路徑 A：可就地修復]"
+            nodes:
+              - type: step
+                id: open_wt
+                label: 建立系統暫存隔離 git worktree
+                sub: "skill-ts worktree open（不碰 main 與正式 bin）"
+                color: teal
+              - type: step
+                id: fix_and_finish
+                label: 修補重編暫用版並跑完主任務
+                sub: 取得真實實戰效果與提交 patch commit
+                color: teal
+          - guard: "[路徑 B：改以繞路完成]"
+            nodes:
+              - type: step
+                id: run_workaround
+                label: 採用安全繞路方法完成主任務
+                sub: 實測驗證繞路步驟與指令確實可行
+                color: blue
+
+  - id: phase_gate
+    title: 階段二：UTF-8 強制規範與硬去敏閘門
+    subtitle: skill-ts 在寫入遠端前先以 skill-lint --pii 阻擋任何隱私外洩
+    color: teal
+    nodes:
+      - type: step
+        id: write_draft
+        label: 產出 UTF-8 草稿檔並分離掃描與內文暫存
+        sub: 剝除 BOM、驗證 UTF-8、正規化 LF（標題併入掃描）
+        color: slate
+      - type: decision
+        id: pii_gate
+        label: skill-lint --pii 硬去敏閘門是否通過？
+        pass_guard: "[通過：0 Error]"
+        branch_guard: "[攔截：含敏感字詞]"
+        goto: write_draft
+        rail: right
+        rail_label: 退出碼 1 阻擋推送，清除隱私後重試
+        color: amber
+
+  - id: phase_submit
+    title: 階段三：安全推送、建單與暫存清理
+    subtitle: 靜默單行回報結果，保留夜間做夢（dreaming-skills）補齊空間
+    color: blue
+    nodes:
+      - type: choice
+        id: submit_kind
+        label: 依交付路徑建立 GitHub 單據？
+        merge: true
+        branches:
+          - guard: "[路徑 A：Draft PR]"
+            nodes:
+              - type: step
+                id: push_and_pr
+                label: 檢查 worktree 與 commit 後建 Draft PR
+                sub: "貼 agent-patch，含實戰效果與夜間清單"
+                color: teal
+              - type: step
+                id: close_wt
+                label: 移除暫存 worktree 與本機暫存分支
+                sub: "skill-ts worktree close --delete-branch"
+                color: slate
+          - guard: "[路徑 B：Issue]"
+            nodes:
+              - type: step
+                id: create_issue
+                label: 送出附可重現繞路法之 Issue
+                sub: "貼 agent-feedback，提供直接內建線索"
+                color: blue
+      - type: end
+        id: end

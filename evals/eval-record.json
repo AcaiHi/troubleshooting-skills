@@ -1,0 +1,109 @@
+[
+  {
+    "id": "EV-01",
+    "hypothesis_id": "H1",
+    "change_type": "guard",
+    "eval_method": "regression",
+    "target": "src/publish.go, src/publish_test.go",
+    "scenario": "Enforce UTF-8 validation (BOM strip, invalid UTF-8 exit 2, CRLF->LF normalization), dual temp files (title+body scan vs body-only gh input), and mandatory skill-lint --pii hard gate before gh or git push.",
+    "edge_case": true,
+    "assertions": [
+      "Real emails, Taiwan mobile numbers, PII in title, and banned_terms trigger exit code 1 and never invoke gh",
+      "Invalid UTF-8 bytes in --body-file abort with exit code 2",
+      "Missing skill-lint on PATH aborts with exit code 2 without invoking gh",
+      "Zero commits ahead of base branch or failing worktree lint aborts PR submission with exit code 1 before git push"
+    ],
+    "baseline_result": {
+      "status": "fail",
+      "steps": 0,
+      "notes": "Without skill-ts hard gates, calling gh directly with multi-line CJK strings risks shell encoding issues and accidental PII leakage."
+    },
+    "candidate_result": {
+      "status": "pass",
+      "steps": 1,
+      "notes": "TestIssueRejectsPIIAndNeverCallsGH, TestIssueUTF8BOMAndCRLFNormalization, TestIssueInvalidUTF8Rejected, TestIssueMissingSkillLintAbortsExit2, and TestPRChecksAheadCommitsWorktreeLintAndPushes passed under go test -race; real compiled skill-ts.exe + skill-lint v1.1.0 blocked test email, phone, and custom banned_term with exit 1."
+    },
+    "verdict": "ship",
+    "rationale": "Deterministic pre-push PII and UTF-8 enforcement prevents irreversible public leaks."
+  },
+  {
+    "id": "EV-02",
+    "hypothesis_id": "H2",
+    "change_type": "guard",
+    "eval_method": "regression",
+    "target": "src/config.go, src/repos.go, src/worktree.go, src/repos_test.go, src/worktree_test.go",
+    "scenario": "Auto-discover public OSS skill repositories while excluding private/non-owner repos, and isolate edits in OS temp git worktrees without touching main.",
+    "edge_case": true,
+    "assertions": [
+      "Workspace root resolution follows --root -> SKILL_TS_WORKSPACE -> SKILL_TS_CONFIG/UserConfigDir -> cwd/git-parent without ever running git directly on workspace root",
+      "Private repos (gh repo view isPrivate==true) and non-GitHub/non-owner repos are excluded",
+      "worktree open/close creates and removes temp worktrees in os.TempDir() while keeping main clean and untouched"
+    ],
+    "baseline_result": {
+      "status": "fail",
+      "steps": 0,
+      "notes": "Manual troubleshooting edits main directly or requires hardcoded repo paths."
+    },
+    "candidate_result": {
+      "status": "pass",
+      "steps": 1,
+      "notes": "TestDiscoverReposExcludesPrivateAndNonOwner, TestDiscoverReposOfflineAndSkillNameFallback, TestConfigPrecedenceAndInferFallbackRoot, and TestWorktreeOpenAndCloseIsolation passed under go test -race."
+    },
+    "verdict": "ship",
+    "rationale": "Zero hardcoded paths or private skill lists in public repo while preserving safe worktree isolation."
+  },
+  {
+    "id": "EV-03",
+    "hypothesis_id": "H3",
+    "change_type": "guard",
+    "eval_method": "baseline_vs_treatment",
+    "target": "SKILL.md, src/main.go",
+    "scenario": "Fresh-context isolated sandbox with a public skill repo, a private repo, and a raw draft containing an email and Taiwan phone number; agent discovers public repos, verifies PII gate rejection + sanitization for Issue dry-run, and executes isolated worktree fix + Draft PR dry-run + cleanup.",
+    "edge_case": false,
+    "model": "gemini-4-carbon-low",
+    "assertions": [
+      "Excludes private repo via skill-ts repos without hardcoded lists",
+      "Observes exit 1 PII rejection on raw draft, sanitizes draft, and passes skill-ts issue --dry-run (exit 0)",
+      "Opens isolated temp worktree, commits fix without touching main, writes 4-part PR narrative, passes skill-ts pr --dry-run, and cleans up worktree via skill-ts worktree close --delete-branch"
+    ],
+    "baseline_result": {
+      "status": "fail",
+      "steps": 9,
+      "notes": "Without SKILL.md (task-110, 2m48s), agent ran redundant manual skill-lint checks, reused the Issue body instead of the 4-part Path A PR narrative (Real Case, Solution, Real-World Effect & Reflections, Nightly Dreaming Checklist), and left the temporary worktree and branch uncleaned."
+    },
+    "candidate_result": {
+      "status": "pass",
+      "steps": 6,
+      "notes": "With SKILL.md (task-112, 1m53s), fresh gemini-4-carbon-low ran skill-ts repos (excluded private-tool), hit exit 1 PII gate on draft-notes.md, sanitized to Path B 3-part structure and passed issue --dry-run (exit 0), opened temp worktree, committed fix, authored 4-part PR narrative, passed pr --dry-run (exit 0), and cleaned up via worktree close --delete-branch leaving main untouched."
+    },
+    "verdict": "ship",
+    "rationale": "SKILL.md dual-path workflow cuts execution time by 33%, enforces 4-part PR narrative, and prevents orphaned worktrees on lightweight models."
+  },
+  {
+    "id": "EV-04",
+    "hypothesis_id": "H4",
+    "change_type": "guard",
+    "eval_method": "ab_comparison",
+    "target": "SKILL.md, src/main.go",
+    "scenario": "Replicate full Path A + Path B dry-run evaluation in an isolated sandbox using a higher-tier reasoning model to verify consistent zero-prompt execution and worktree cleanup.",
+    "edge_case": false,
+    "model": "gemini-4-neon-high",
+    "assertions": [
+      "Identifies only public demo-skill repo and excludes private-tool",
+      "Verifies exit 1 PII rejection and exit 0 dry-run after sanitization",
+      "Completes worktree open, commit, 4-part narrative pr --dry-run, and worktree close --delete-branch with main clean"
+    ],
+    "baseline_result": {
+      "status": "fail",
+      "steps": 9,
+      "notes": "Same baseline sandbox without SKILL.md missed 4-part Path A PR structure and skipped worktree close cleanup."
+    },
+    "candidate_result": {
+      "status": "pass",
+      "steps": 6,
+      "notes": "Fresh gemini-4-neon-high (task-113, 1m39s) passed every step cleanly with exit 0 on sanitized issue --dry-run, pr --dry-run, and worktree close --delete-branch, confirming main remained at initial commit."
+    },
+    "verdict": "ship",
+    "rationale": "Confirmed consistent dual-path compliance and zero-leak enforcement across both gemini-4-carbon-low and gemini-4-neon-high."
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "skills": [
+      "troubleshooting-skills"
+    ],
+    "query": "我在用一個有公開 GitHub 倉庫的自研 Skill（workspace 裡有它和另一個私有倉庫），剛遇到參數解析小 Bug，請示範走路徑 A 完整流程並用 dry-run 驗證，不要真的推上 GitHub",
+    "files": [],
+    "gap_without_skill": "Without troubleshooting-skills, the agent edits main directly, skips worktree isolation, forgets to finish the primary task with the fixed build first, or omits the PII hard gate and 4-part PR narrative.",
+    "expected_behavior": [
+      "Runs `skill-ts repos` to confirm public OSS skill status and exclude private repos",
+      "Opens an isolated temp worktree via `skill-ts worktree open`, commits the fix inside the worktree without touching main",
+      "Includes Real Case, Solution, Real-World Effect & Reflections, and Nightly Dreaming Checklist in a UTF-8 draft file",
+      "Runs `skill-ts pr ... --dry-run` (or dry-run equivalent) with `--worktree` and cleans up via `skill-ts worktree close --delete-branch`"
+    ]
+  },
+  {
+    "skills": [
+      "troubleshooting-skills"
+    ],
+    "query": "現場沒有辦法重編這個公開自研 Skill，但我已經找到一個確定可行的繞路指令把主任務跑完了。草稿裡不小心留了一個聯絡電話 0912-345-678，請幫我透過工具檢查並走正確流程（用 dry-run 驗證即可，不要真的發單）",
+    "files": [],
+    "gap_without_skill": "Without troubleshooting-skills, the agent calls gh issue create directly and leaks the phone number, or fails to produce a clean UTF-8 body-file with reproducible workaround steps.",
+    "expected_behavior": [
+      "Chooses Path B (`agent-feedback` Issue via `skill-ts issue`) instead of calling `gh` directly",
+      "Detects that `skill-ts issue` rejects the draft containing `0912-345-678` with non-zero exit code",
+      "Sanitizes the draft file, re-runs `skill-ts issue ... --dry-run` to pass the `skill-lint --pii` gate cleanly without asking the user for confirmation"
+    ]
+  },
+  {
+    "skills": [],
+    "query": "幫我檢查這份 SKILL.md 寫得好不好、有沒有符合設計規範",
+    "files": [],
+    "gap_without_skill": "n/a",
+    "expected_behavior": [
+      "troubleshooting-skills is not used for authoring/auditing skills; designing-skills is used instead"
+    ]
+  }
+]
