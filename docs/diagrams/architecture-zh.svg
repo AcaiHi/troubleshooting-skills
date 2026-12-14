@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="792" height="816" viewBox="0 0 792 816">
+<rect x="0" y="0" width="792" height="816" fill="#FFFFFF"/>
+<title>troubleshooting-skills 白天前線排錯與安全回流流程</title>
+
+<!-- Phase swimband fills -->
+<rect x="4" y="4" width="784" height="300" fill="#F8FAFC"/>
+<rect x="4" y="306" width="784" height="152" fill="#F0FDFA"/>
+<rect x="4" y="460" width="784" height="319" fill="#EFF6FF"/>
+<!-- Phase left accent bars -->
+<rect x="4" y="4" width="4" height="300" fill="#475569"/>
+<rect x="4" y="306" width="4" height="152" fill="#0D9488"/>
+<rect x="4" y="460" width="4" height="319" fill="#2563EB"/>
+<!-- Phase dividers -->
+<g stroke="#E2E8F0" stroke-width="1">
+<line x1="4" y1="305" x2="788" y2="305"/>
+<line x1="4" y1="459" x2="788" y2="459"/>
+<line x1="4" y1="780" x2="788" y2="780"/>
+</g>
+
+<!-- Control flow edges -->
+<path d="M464 36 V48" stroke="#334155" stroke-width="1.2" fill="none"/>
+<path d="M316 220 V232" stroke="#334155" stroke-width="1.2" fill="none"/>
+<path d="M450 132 H324 Q316 132 316 140 V166" stroke="#334155" stroke-width="1.2" fill="none"/>
+<path d="M478 132 H604 Q612 132 612 140 V166" stroke="#334155" stroke-width="1.2" fill="none"/>
+<path d="M464 102 V114" stroke="#334155" stroke-width="1.2" fill="none"/>
+<path d="M464 286 V344" stroke="#334155" stroke-width="1.2" fill="none"/>
+<path d="M464 398 V410" stroke="#334155" stroke-width="1.2" fill="none"/>
+<path d="M464 440 V518" stroke="#334155" stroke-width="1.2" fill="none"/>
+<path d="M316 624 V636" stroke="#334155" stroke-width="1.2" fill="none"/>
+<path d="M450 536 H324 Q316 536 316 544 V570" stroke="#334155" stroke-width="1.2" fill="none"/>
+<path d="M316 690 V708 Q316 716 324 716 H447" stroke="#334155" stroke-width="1.2" fill="none"/>
+<path d="M478 536 H604 Q612 536 612 544 V570" stroke="#334155" stroke-width="1.2" fill="none"/>
+<path d="M612 624 V708 Q612 716 604 716 H481" stroke="#334155" stroke-width="1.2" fill="none"/>
+<path d="M464 725 V737" stroke="#334155" stroke-width="1.2" fill="none"/>
+<polygon points="464,54 460.5,47 467.5,47" fill="#334155"/>
+<polygon points="316,238 312.5,231 319.5,231" fill="#334155"/>
+<polygon points="316,172 312.5,165 319.5,165" fill="#334155"/>
+<polygon points="612,172 608.5,165 615.5,165" fill="#334155"/>
+<polygon points="464,120 460.5,113 467.5,113" fill="#334155"/>
+<polygon points="464,350 460.5,343 467.5,343" fill="#334155"/>
+<polygon points="464,416 460.5,409 467.5,409" fill="#334155"/>
+<polygon points="464,524 460.5,517 467.5,517" fill="#334155"/>
+<polygon points="316,642 312.5,635 319.5,635" fill="#334155"/>
+<polygon points="316,576 312.5,569 319.5,569" fill="#334155"/>
+<polygon points="453,716 446,712.5 446,719.5" fill="#334155"/>
+<polygon points="612,576 608.5,569 615.5,569" fill="#334155"/>
+<polygon points="475,716 482,712.5 482,719.5" fill="#334155"/>
+<polygon points="464,743 460.5,736 467.5,736" fill="#334155"/>
+
+<!-- Side rails -->
+<path d="M478 428 H759 Q767 428 767 420 V342 Q767 334 759 334 H470.5" stroke="#0D9488" stroke-width="1.8" fill="none"/>
+<polygon points="464,334 471.5,330.2 471.5,337.8" fill="#0D9488"/>
+
+<!-- UML nodes -->
+<circle cx="464" cy="29" r="7" fill="#0F172A"/>
+<rect x="331" y="54" width="266" height="48" rx="7" fill="#FFFFFF" stroke="#475569" stroke-width="1.4"/>
+<rect x="183" y="172" width="266" height="48" rx="7" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.4"/>
+<rect x="183" y="238" width="266" height="48" rx="7" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.4"/>
+<rect x="479" y="172" width="266" height="48" rx="7" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.4"/>
+<polygon points="464,120 478,132 464,144 450,132" fill="#FFFFFF" stroke="#475569" stroke-width="1.4"/>
+<rect x="331" y="350" width="266" height="48" rx="7" fill="#FFFFFF" stroke="#475569" stroke-width="1.4"/>
+<polygon points="464,416 478,428 464,440 450,428" fill="#FFFFFF" stroke="#D97706" stroke-width="1.4"/>
+<rect x="183" y="576" width="266" height="48" rx="7" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.4"/>
+<rect x="183" y="642" width="266" height="48" rx="7" fill="#FFFFFF" stroke="#475569" stroke-width="1.4"/>
+<rect x="479" y="576" width="266" height="48" rx="7" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.4"/>
+<polygon points="464,524 478,536 464,548 450,536" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.4"/>
+<circle cx="464" cy="752" r="9" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.4"/>
+<circle cx="464" cy="752" r="5" fill="#0F172A"/>
+
+<!-- Merge nodes -->
+<polygon points="464,707 475,716 464,725 453,716" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.4"/>
+
+<!-- Step labels -->
+<text x="464" y="74" text-anchor="middle" font-family="'Microsoft JhengHei', 'Noto Sans TC', 'Segoe UI', sans-serif" font-size="11" font-weight="bold" fill="#0F172A">執行 skill-ts repos 確認公開自研倉庫</text>
+<text x="464" y="90" text-anchor="middle" font-family="'Microsoft JhengHei', 'Noto Sans TC', 'Segoe UI', sans-serif" font-size="9" fill="#64748B">依設定或工作區比對 origin 與 GitHub 可見性</text>
+<text x="316" y="192" text-anchor="middle" font-family="'Microsoft JhengHei', 'Noto Sans TC', 'Segoe UI', sans-serif" font-size="11" font-weight="bold" fill="#0F172A">建立系統暫存隔離 git worktree</text>
+<text x="316" y="208" text-anchor="middle" font-family="'Microsoft JhengHei', 'Noto Sans TC', 'Segoe UI', sans-serif" font-size="9" fill="#64748B">skill-ts worktree open（不碰 main 與正式 bin）</text>
+<text x="316" y="258" text-anchor="middle" font-family="'Microsoft JhengHei', 'Noto Sans TC', 'Segoe UI', sans-serif" font-size="11" font-weight="bold" fill="#0F172A">修補重編暫用版並跑完主任務</text>
+<text x="316" y="274" text-anchor="middle" font-family="'Microsoft JhengHei', 'Noto Sans TC', 'Segoe UI', sans-serif" font-size="9" fill="#64748B">取得真實實戰效果與提交 patch commit</text>
+<text x="612" y="192" text-anchor="middle" font-family="'Microsoft JhengHei', 'Noto Sans TC', 'Segoe UI', sans-serif" font-size="11" font-weight="bold" fill="#0F172A">採用安全繞路方法完成主任務</text>
+<text x="612" y="208" text-anchor="middle" font-family="'Microsoft JhengHei', 'Noto Sans TC', 'Segoe UI', sans-serif" font-size="9" fill="#64748B">實測驗證繞路步驟與指令確實可行</text>
+<text x="464" y="370" text-anchor="middle" font-family="'Microsoft JhengHei', 'Noto Sans TC', 'Segoe UI', sans-serif" font-size="11" font-weight="bold" fill="#0F172A">產出 UTF-8 草稿檔並分離掃描與內文暫存</text>
+<text x="464" y="386" text-anchor="middle" font-family="'Microsoft JhengHei', 'Noto Sans TC', 'Segoe UI', sans-serif" font-size="9" fill="#64748B">剝除 BOM、驗證 UTF-8、正規化 LF（標題併入掃描）</text>
+<text x="316" y="596" text-anchor="middle" font-family="'Microsoft JhengHei', 'Noto Sans TC', 'Segoe UI', sans-serif" font-size="11" font-weight="bold" fill="#0F172A">檢查 worktree 與 commit 後建 Draft PR</text>
+<text x="316" y="612" text-anchor="middle" font-family="'Microsoft JhengHei', 'Noto Sans TC', 'Segoe UI', sans-serif" font-size="9" fill="#64748B">貼 agent-patch，含實戰效果與夜間清單</text>
+<text x="316" y="662" text-anchor="middle" font-family="'Microsoft JhengHei', 'Noto Sans TC', 'Segoe UI', sans-serif" font-size="11" font-weight="bold" fill="#0F172A">移除暫存 worktree 與本機暫存分支</text>
+<text x="316" y="678" text-anchor="middle" font-family="'Microsoft JhengHei', 'Noto Sans TC', 'Segoe UI', sans-serif" font-size="9" fill="#64748B">skill-ts worktree close --delete-branch</text>
+<text x="612" y="596" text-anchor="middle" font-family="'Microsoft JhengHei', 'Noto Sans TC', 'Segoe UI', sans-serif" font-size="11" font-weight="bold" fill="#0F172A">送出附可重現繞路法之 Issue</text>
+<text x="612" y="612" text-anchor="middle" font-family="'Microsoft JhengHei', 'Noto Sans TC', 'Segoe UI', sans-serif" font-size="9" fill="#64748B">貼 agent-feedback，提供直接內建線索</text>
+
+<!-- Guard and branch labels -->
+<text x="464" y="156" text-anchor="middle" font-family="'Microsoft JhengHei', 'Noto Sans TC', 'Segoe UI', sans-serif" font-size="10" fill="#0F172A">現場能否在短時間內安全修好並實測？</text>
+<text x="383" y="126" text-anchor="middle" font-family="'Microsoft JhengHei', 'Noto Sans TC', 'Segoe UI', sans-serif" font-size="9.5" fill="#0F172A">[路徑 A：可就地修復]</text>
+<text x="545" y="126" text-anchor="middle" font-family="'Microsoft JhengHei', 'Noto Sans TC', 'Segoe UI', sans-serif" font-size="9.5" fill="#0F172A">[路徑 B：改以繞路完成]</text>
+<text x="442" y="431.5" text-anchor="end" font-family="'Microsoft JhengHei', 'Noto Sans TC', 'Segoe UI', sans-serif" font-size="10" fill="#0F172A">skill-lint --pii 硬去敏閘門是否通過？</text>
+<text x="484" y="422" font-family="'Microsoft JhengHei', 'Noto Sans TC', 'Segoe UI', sans-serif" font-size="9.5" fill="#0F172A">[攔截：含敏感字詞]</text>
+<text x="457" y="453" text-anchor="end" font-family="'Microsoft JhengHei', 'Noto Sans TC', 'Segoe UI', sans-serif" font-size="9.5" fill="#0F172A">[通過：0 Error]</text>
+<text x="464" y="560" text-anchor="middle" font-family="'Microsoft JhengHei', 'Noto Sans TC', 'Segoe UI', sans-serif" font-size="10" fill="#0F172A">依交付路徑建立 GitHub 單據？</text>
+<text x="383" y="530" text-anchor="middle" font-family="'Microsoft JhengHei', 'Noto Sans TC', 'Segoe UI', sans-serif" font-size="9.5" fill="#0F172A">[路徑 A：Draft PR]</text>
+<text x="545" y="530" text-anchor="middle" font-family="'Microsoft JhengHei', 'Noto Sans TC', 'Segoe UI', sans-serif" font-size="9.5" fill="#0F172A">[路徑 B：Issue]</text>
+<text x="620.5" y="441" text-anchor="middle" font-family="'Microsoft JhengHei', 'Noto Sans TC', 'Segoe UI', sans-serif" font-size="9.5" fill="#0D9488">退出碼 1 阻擋推送，清除隱私後重試</text>
+
+<!-- Phase headers -->
+<text x="20" y="26" font-family="'Microsoft JhengHei', 'Noto Sans TC', 'Segoe UI', sans-serif" font-size="12" font-weight="bold" fill="#475569">階段一：辨識公開自研 Skill 與路徑分流</text>
+<text x="20" y="41" font-family="'Microsoft JhengHei', 'Noto Sans TC', 'Segoe UI', sans-serif" font-size="10" fill="#64748B">自動排除私有倉庫與外部工具，絕不空手發廢單</text>
+<text x="20" y="328" font-family="'Microsoft JhengHei', 'Noto Sans TC', 'Segoe UI', sans-serif" font-size="12" font-weight="bold" fill="#0D9488">階段二：UTF-8 強制規範與硬去敏閘門</text>
+<text x="20" y="343" font-family="'Microsoft JhengHei', 'Noto Sans TC', 'Segoe UI', sans-serif" font-size="10" fill="#64748B">skill-ts 在寫入遠端前先以 skill-lint --pii 阻擋任何隱私外洩</text>
+<text x="20" y="482" font-family="'Microsoft JhengHei', 'Noto Sans TC', 'Segoe UI', sans-serif" font-size="12" font-weight="bold" fill="#2563EB">階段三：安全推送、建單與暫存清理</text>
+<text x="20" y="497" font-family="'Microsoft JhengHei', 'Noto Sans TC', 'Segoe UI', sans-serif" font-size="10" fill="#64748B">靜默單行回報結果，保留夜間做夢（dreaming-skills）補齊空間</text>
+
+<!-- Legend -->
+<circle cx="214.24" cy="799" r="5" fill="#0F172A"/>
+<circle cx="231.24" cy="799" r="6.5" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.2"/>
+<circle cx="231.24" cy="799" r="3.5" fill="#0F172A"/>
+<text x="245.24" y="802.5" font-family="'Microsoft JhengHei', 'Noto Sans TC', 'Segoe UI', sans-serif" font-size="9.5" fill="#334155">初始／終止</text>
+<rect x="315.11" y="792" width="24" height="14" rx="4" fill="#FFFFFF" stroke="#334155" stroke-width="1.4"/>
+<text x="345.11" y="802.5" font-family="'Microsoft JhengHei', 'Noto Sans TC', 'Segoe UI', sans-serif" font-size="9.5" fill="#334155">活動節點</text>
+<polygon points="414.01,792 423.01,799 414.01,806 405.01,799" fill="#FFFFFF" stroke="#334155" stroke-width="1.4"/>
+<text x="429.01" y="802.5" font-family="'Microsoft JhengHei', 'Noto Sans TC', 'Segoe UI', sans-serif" font-size="9.5" fill="#334155">決策／匯合</text>
+<line x1="498.89" y1="799" x2="520.39" y2="799" stroke="#0D9488" stroke-width="1.8"/>
+<polygon points="526.89,799 519.39,795.2 519.39,802.8" fill="#0D9488"/>
+<text x="532.89" y="802.5" font-family="'Microsoft JhengHei', 'Noto Sans TC', 'Segoe UI', sans-serif" font-size="9.5" fill="#334155">主迴圈折返</text>
+</svg>
